@@ -1,0 +1,190 @@
+/* Layout: Aktenmappe vor nächtlichem Fenster. Dossier links, eigenes Vermögen und Chronik rechts. */
+:root {
+  --nacht: #0c111b; --akte: #151d2c; --kante: #2a364d; --schrift: #e9e4d8; --leise: #98a3b8;
+  --lampe: #e3a857; --gefahr: #dd6f62; --gut: #82b892;
+  --titel: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --text: "IBM Plex Sans", system-ui, sans-serif;
+  --zahl: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--nacht); }
+body { margin: 0; background: var(--nacht); color: var(--schrift); font: 15px/1.55 var(--text); }
+[hidden] { display: none !important; }
+#app { max-width: 1120px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--titel); font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0; max-width: 65ch; }
+.leise { color: var(--leise); }
+.klein { font-size: .82rem; }
+.zahl { font-family: var(--zahl); font-variant-numeric: tabular-nums; }
+img { display: block; max-width: 100%; }
+
+button { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--kante); background: var(--akte); border-radius: 4px; padding: 10px 16px; }
+button:hover:not(:disabled) { border-color: var(--lampe); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--lampe); outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.haupt { background: var(--lampe); border-color: var(--lampe); color: #1a1206; font-weight: 600; }
+button.text { background: none; border: 0; padding: 4px 0; color: var(--leise); text-decoration: underline; }
+
+/* Bilder mit sanfter Überblendung in den Hintergrund; ohne Datei bleibt eine ruhige Fläche */
+.bild { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; background: linear-gradient(160deg, #1d2840, #0f1522 60%, #2a2118); }
+.bild img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Sprachmenü */
+.sprachen { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; margin-bottom: 14px; }
+.sprachen button { background: none; padding: 4px 10px; font-size: .82rem; color: var(--leise); }
+.sprachen button[aria-pressed="true"] { color: var(--schrift); border-color: var(--lampe); }
+
+/* Fassungen setzen eigene Akzente */
+:root[data-fassung="satire"] { --lampe: #c9a1e0; }
+:root[data-fassung="thriller"] { --lampe: #e0685c; --nacht: #08090d; --akte: #12141c; }
+:root[data-fassung="thriller"] .bild img { filter: saturate(.6) contrast(1.12) brightness(.9); }
+.vorfall { border: 1px dashed var(--lampe); border-radius: 4px; padding: 10px 12px; }
+
+/* Titel */
+.held { position: relative; border: 1px solid var(--kante); border-radius: 6px; overflow: hidden; }
+.held .worte { padding: 24px; display: grid; gap: 16px; background: var(--akte); }
+@media (min-width: 760px) {
+  .held .worte { position: absolute; inset: auto 0 0 0; padding: 80px 36px 30px; background: linear-gradient(transparent, rgba(8, 11, 18, .94) 55%); }
+}
+.zeile { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.regeln { display: grid; gap: 14px 28px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 28px; }
+.regeln > div { border-top: 1px solid var(--kante); padding-top: 12px; }
+.regeln p { color: var(--leise); }
+
+/* Länderwahl */
+.kopfblock { display: grid; gap: 8px; margin-bottom: 20px; }
+.laender { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.land { display: flex; flex-direction: column; padding: 0; text-align: left; overflow: hidden; }
+.land .worte { padding: 14px 16px 16px; display: grid; gap: 6px; }
+.vertrag { max-width: 640px; margin: 0 auto; border: 1px solid var(--kante); border-radius: 6px; overflow: hidden; background: var(--akte); }
+.vertrag .worte { padding: 22px; display: grid; gap: 16px; }
+.haken { display: flex; gap: 10px; align-items: flex-start; }
+.haken input { margin-top: 4px; accent-color: var(--lampe); width: 18px; height: 18px; flex: none; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+
+/* Spiel */
+.leiste { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 14px; }
+.konto { text-align: right; }
+.konto b { font: 500 1.7rem var(--zahl); color: var(--lampe); }
+@media (max-width: 600px) { .konto { text-align: left; } }
+.werte { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 16px; }
+@media (max-width: 760px) { .werte { grid-template-columns: repeat(3, 1fr); } }
+.wert { min-width: 0; }
+.wert .name { display: flex; justify-content: space-between; gap: 4px; font-size: .78rem; color: var(--leise); }
+.wert .name span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.balken { height: 6px; background: var(--kante); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+.balken i { display: block; height: 100%; background: var(--schrift); transition: width .5s; }
+.wert.knapp .balken i { background: var(--gefahr); }
+.wert.knapp .zahl { color: var(--gefahr); }
+.tisch { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+@media (max-width: 900px) { .tisch { grid-template-columns: minmax(0, 1fr); } }
+.dossier { border: 1px solid var(--kante); border-radius: 6px; background: var(--akte); overflow: hidden; }
+.frist { padding: 10px 20px; border-bottom: 1px solid var(--kante); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.frist .balken { flex: 1 1 140px; margin: 0; }
+.frist .balken i { background: var(--lampe); transition: none; }
+.frist.eng .balken i { background: var(--gefahr); }
+.frist.eng strong { color: var(--gefahr); }
+.dossier .bild { aspect-ratio: auto; height: clamp(140px, 24vh, 280px); }
+.dossier .worte { padding: 20px; display: grid; gap: 14px; }
+.frage { font: 400 1.18rem/1.5 var(--titel); }
+.wahl { display: grid; gap: 6px; text-align: left; background: var(--nacht); width: 100%; }
+.wahl strong { font-weight: 600; }
+.marken { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .8rem; color: var(--leise); }
+.plus { color: var(--gut); } .minus { color: var(--gefahr); } .preis { color: var(--lampe); }
+.seite { display: grid; gap: 14px; min-width: 0; }
+.aktion { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; width: 100%; text-align: left; margin-top: 8px; }
+.aktion small { grid-column: 1 / -1; color: var(--leise); }
+.chronik { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; max-height: 260px; overflow-y: auto; }
+.chronik li { border-top: 1px solid var(--kante); padding-top: 6px; font-size: .84rem; }
+
+.seite details { border-top: 1px solid var(--kante); padding-top: 10px; }
+.seite summary { cursor: pointer; display: flex; align-items: center; gap: 8px; list-style: none; }
+.seite summary::-webkit-details-marker { display: none; }
+.seite summary::after { content: "+"; margin-left: auto; font: 500 1.2rem var(--zahl); color: var(--lampe); }
+.seite details[open] > summary::after { content: "−"; }
+.seite details > p { margin-top: 8px; }
+.aktion .marken { margin-top: 4px; }
+.aktion.an { border-color: var(--lampe); }
+.aktion.an:disabled { opacity: .8; }
+.rat { color: var(--lampe); }
+
+.selbst { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 6px; }
+.gut { margin-top: 12px; gap: 4px; min-width: 0; }
+.gut legend { display: flex; justify-content: space-between; width: 100%; font-weight: 500; font-size: .88rem; margin-bottom: 4px; }
+.stufen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.stufen button { padding: 6px 2px; font-size: .74rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.stufen button[aria-pressed="true"] { border-color: var(--lampe); background: var(--lampe); color: #1a1206; font-weight: 600; }
+.seite h4 { margin: 16px 0 0; font: 600 1rem var(--titel); }
+.seite details > p.klein { margin-top: 8px; }
+
+/* Die Werkzeugspalte bleibt neben dem Dossier stehen und rollt für sich. */
+@media (min-width: 901px) {
+  .seite { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; align-content: start; padding-right: 6px; }
+}
+
+/* Zuschaltbare Mechaniken */
+.haupt-spalte { display: grid; gap: 12px; min-width: 0; align-content: start; }
+.sprachen .spei { border-color: var(--kante); color: var(--schrift); }
+.sprachen .klang { margin-right: auto; }
+.stufen.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mehr { border-top: 1px solid var(--kante); padding-top: 10px; }
+.mehr summary { cursor: pointer; font-weight: 600; }
+.mehr > * + * { margin-top: 10px; }
+.banner { border: 1px solid var(--lampe); border-radius: 6px; padding: 12px 16px; max-width: none; display: grid; gap: 8px; justify-items: start; }
+.banner.krise { border-color: var(--gefahr); color: var(--gefahr); font-weight: 600; }
+.zeitung { background: var(--schrift); color: var(--nacht); border-radius: 3px; padding: 10px 14px; display: grid; }
+.zeitung small { text-transform: uppercase; letter-spacing: .12em; font-size: .66rem; }
+.zeitung strong { font: 600 1.2rem/1.25 var(--titel); }
+.vorfall ul { margin: 6px 0 0; padding-left: 18px; font-size: .86rem; }
+.kurven { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+.kurven figure { margin: 0; min-width: 0; }
+.kurven figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: .74rem; color: var(--leise); }
+.kurven svg { display: block; width: 100%; height: 40px; border: 1px solid var(--kante); border-radius: 3px; }
+.kurven polyline { fill: none; stroke: var(--lampe); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.kurven line { stroke: var(--kante); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+.fraktion { margin-top: 10px; }
+.thema { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px; align-items: center; margin-top: 8px; font-size: .86rem; }
+select, textarea, input[type="file"] { font: inherit; color: inherit; background: var(--nacht); border: 1px solid var(--kante); border-radius: 4px; padding: 6px 8px; max-width: 100%; min-width: 0; }
+.platz { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; border-top: 1px solid var(--kante); padding-top: 10px; }
+.datei { display: grid; gap: 4px; font-size: .86rem; }
+textarea { width: 100%; font: .75rem var(--zahl); resize: vertical; }
+
+/* Figuren, Zimmer, Briefe, Galerie */
+.zimmer { display: block; width: 100%; height: auto; border: 1px solid var(--kante); border-radius: 6px; }
+.figur { display: flex; gap: 16px; align-items: center; padding: 16px 20px 0; }
+.figur img { width: clamp(110px, 22vw, 170px); aspect-ratio: 1; object-fit: cover; border-radius: 6px; border: 1px solid var(--lampe); }
+.figur strong { font: 600 1.3rem var(--titel); }
+.brief { margin: 8px 0 0; padding: 10px 14px; background: #efe7d2; color: #2b2418; border-radius: 3px; }
+.brief small { opacity: .7; }
+.brief p { font: italic 400 1.02rem/1.45 var(--titel); }
+.erfolg { color: var(--lampe); font-weight: 600; }
+.erfolge { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.erfolge > div { border: 1px solid var(--kante); border-radius: 4px; padding: 8px 10px; display: grid; color: var(--leise); }
+.erfolge > div.da { border-color: var(--lampe); color: var(--schrift); }
+.erfolge small { font-size: .74rem; }
+.ahn { display: grid; border-top: 1px solid var(--kante); padding-top: 8px; }
+.sprachen .klang { border-color: var(--kante); }
+.sprachen .klang[aria-pressed="true"] { color: var(--lampe); }
+.banner.tipp { background: var(--akte); }
+.dossier.neu { animation: akte .45s ease-out; }
+#ebene:not([hidden]) .blatt { animation: akte .3s ease-out; }
+@keyframes akte { from { opacity: .2; transform: translateY(18px) rotate(.4deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dossier.neu, #ebene .blatt { animation: none !important; } }
+
+/* Überlagerungen */
+#ebene { position: fixed; inset: 0; z-index: 20; background: rgba(5, 8, 13, .82); overflow-y: auto; display: grid; align-items: start; justify-items: center;
+  padding-block: calc(24px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.blatt { width: min(600px, 100%); margin: auto 0; background: var(--akte); border: 1px solid var(--kante); border-radius: 6px; overflow: hidden; }
+.blatt .worte { padding: 22px; display: grid; gap: 14px; }
+.plenum { display: flex; flex-wrap: wrap; gap: 2px; }
+.plenum i { width: 6px; height: 6px; border-radius: 50%; background: var(--kante); }
+.plenum i.ja { background: var(--gefahr); } .plenum i.nein { background: var(--gut); }
+.stand { font: 500 1.3rem var(--zahl); display: flex; gap: 24px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
